@@ -166,17 +166,7 @@ export default function WelcomeScreen({ navigation }) {
                 end={{ x: 1, y: 1 }}
                 style={StyleSheet.absoluteFill}
             />
-            {shouldRenderVideo && !videoUnavailable ? (
-                <Video
-                    source={require('../../assets/onboarding/starfield.mp4')}
-                    style={StyleSheet.absoluteFill}
-                    resizeMode={ResizeMode.COVER}
-                    shouldPlay
-                    isLooping
-                    isMuted
-                    onError={() => setVideoUnavailable(true)}
-                />
-            ) : null}
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000000' }]} />
             <LinearGradient
                 colors={['rgba(168,85,247,0.16)', 'rgba(0,0,0,0)']}
                 start={{ x: 0.15, y: 0 }}
