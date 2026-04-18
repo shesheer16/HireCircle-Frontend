@@ -100,8 +100,7 @@
           "photosPermission": "HireCircle needs photo library access so you can upload your profile picture and attachments.",
           "cameraPermission": "HireCircle needs camera access to capture your profile picture."
         }
-      ],
-      "@sentry/react-native"
+      ]
     ],
     "extra": {
       "privacyPolicyUrl": "https://hirecircle.in/privacy",
