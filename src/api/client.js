@@ -7,6 +7,7 @@ import { logger } from '../utils/logger';
 import { initializeSslPinning } from 'react-native-ssl-public-key-pinning';
 
 // Initialize SSL Pinning to prevent MITM attacks using malicious root certificates
+/*
 try {
     const rawApiHost = (API_BASE_URL.match(/^https?:\/\/([^/?#]+)/i) || [])[1] || 'hirecircle.in';
     // Fallback split for potential full IP or port presence, grabbing just the domain name if possible
@@ -27,13 +28,12 @@ try {
 } catch (pinError) {
     logger.error('Failed to initialize SSL Pinning', pinError);
 }
+*/
 
 const MAX_RETRIES = Number.parseInt(process.env.EXPO_PUBLIC_API_MAX_RETRIES || '3', 10);
 const CIRCUIT_FAILURE_THRESHOLD = Number.parseInt(process.env.EXPO_PUBLIC_API_CIRCUIT_FAILURE_THRESHOLD || '6', 10);
 const CIRCUIT_COOLDOWN_MS = Number.parseInt(process.env.EXPO_PUBLIC_API_CIRCUIT_COOLDOWN_MS || '30000', 10);
-const CIRCUIT_ENABLED = ['1', 'true', 'yes', 'on'].includes(
-    String(process.env.EXPO_PUBLIC_API_CIRCUIT_ENABLED ?? (__DEV__ ? 'false' : 'true')).trim().toLowerCase()
-);
+const CIRCUIT_ENABLED = false; // Temporarily disabled for debugging
 
 const circuitState = {
     consecutiveFailures: 0,
@@ -468,10 +468,11 @@ client.interceptors.response.use(
         }
 
         if (isNetworkError || error?.code === 'API_CIRCUIT_OPEN') {
+            console.log('RAW AXIOS ERROR:', error);
             const networkError = buildApiError(
                 error,
                 'network',
-                'Network unavailable. Check your connection and retry.',
+                error.message || 'Network unavailable. Check your connection and retry.',
                 retryRequest,
             );
             if (shouldNotifyApiError(config)) {
