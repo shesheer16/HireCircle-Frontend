@@ -6,6 +6,7 @@ import {
     ScrollView,
     TouchableOpacity,
     Image,
+    Alert,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -92,13 +93,37 @@ export default function ContactInfoView({
                 </View>
 
                 <View style={styles.actionBtnRow}>
-                    <TouchableOpacity style={styles.actionBtn} onPress={onCallPress}>
+                    <TouchableOpacity
+                        style={styles.actionBtn}
+                        onPress={() => {
+                            if (typeof onCallPress === 'function') {
+                                onCallPress();
+                            } else {
+                                Alert.alert(
+                                    'Feature Upcoming',
+                                    'This feature will be available in the next version! Please continue your conversation via chat for now.'
+                                );
+                            }
+                        }}
+                    >
                         <View style={styles.actionIconWrap}>
                             <Ionicons name="call-outline" size={20} color="#7c3aed" />
                         </View>
                         <Text style={styles.actionBtnLabel}>CALL</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={styles.actionBtn} onPress={onVideoPress}>
+                    <TouchableOpacity
+                        style={styles.actionBtn}
+                        onPress={() => {
+                            if (typeof onVideoPress === 'function') {
+                                onVideoPress();
+                            } else {
+                                Alert.alert(
+                                    'Feature Upcoming',
+                                    'This feature will be available in the next version! Please continue your conversation via chat for now.'
+                                );
+                            }
+                        }}
+                    >
                         <View style={styles.actionIconWrap}>
                             <Ionicons name="videocam-outline" size={20} color="#7c3aed" />
                         </View>

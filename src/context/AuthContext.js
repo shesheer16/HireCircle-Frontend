@@ -96,22 +96,24 @@ const setSecureItem = async (key, value) => {
         await SecureStore.setItemAsync(key, value);
         return;
     }
-    // Security Fix: Do NOT fallback to storing JWTs in unencrypted AsyncStorage
+    // Fallback to AsyncStorage for persistence on devices where SecureStore is unavailable
+    await AsyncStorage.setItem(`@fallback_${key}`, value);
     memoryStore.set(key, value);
 };
 
 const getSecureItem = async (key) => {
     if (await isSecureStoreAvailable()) {
-        return await SecureStore.getItemAsync(key);
+        const value = await SecureStore.getItemAsync(key);
+        if (value) return value;
     }
-    return memoryStore.get(key) || null;
+    return (await AsyncStorage.getItem(`@fallback_${key}`)) || memoryStore.get(key) || null;
 };
 
 const deleteSecureItem = async (key) => {
     if (await isSecureStoreAvailable()) {
         await SecureStore.deleteItemAsync(key);
-        return;
     }
+    await AsyncStorage.removeItem(`@fallback_${key}`);
     memoryStore.delete(key);
 };
 

@@ -1700,27 +1700,17 @@ export default function ChatScreen({ route, navigation }) {
     };
 
     const handleStartVideoCall = () => {
-        if (!applicationId) return;
-        initiateCall(SocketService, applicationId, { callerId: currentUserId });
-        navigation.navigate('VideoCall', {
-            roomId: applicationId,
-            applicationId,
-            otherPartyName: chatMeta.otherPartyName,
-            isCaller: true,
-            callType: 'video',
-        });
+        Alert.alert(
+            'Feature Upcoming',
+            'This feature will be available in the next version! Please continue your conversation via chat for now.'
+        );
     };
 
     const handleStartAudioCall = () => {
-        if (!applicationId) return;
-        initiateCall(SocketService, applicationId, { callerId: currentUserId, callType: 'audio' });
-        navigation.navigate('VideoCall', {
-            roomId: applicationId,
-            applicationId,
-            otherPartyName: chatMeta.otherPartyName,
-            isCaller: true,
-            callType: 'audio',
-        });
+        Alert.alert(
+            'Feature Upcoming',
+            'This feature will be available in the next version! Please continue your conversation via chat for now.'
+        );
     };
 
     const uploadAttachment = async (file) => {
